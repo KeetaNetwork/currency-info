@@ -1,6 +1,6 @@
 {
 	"name": "@keetanetwork/currency-info",
-	"version": "1.2.9",
+	"version": "1.2.10",
 	"description": "ISO 4217 currency and ISO 3166-1 country data for JavaScript and TypeScript: codes, names, precision, regions, dialing codes and SVG flags.",
 	"keywords": [
 		"currency",
