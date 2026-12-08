@@ -36,7 +36,12 @@
 			"import": "./dist/index.js",
 			"require": "./dist/index.cjs"
 		},
-		"./flags.css": "./dist/flags.css"
+		"./flags": {
+			"import": "./dist/flags.js",
+			"require": "./dist/flags.cjs"
+		},
+		"./flags.css": "./dist/flags.css",
+		"./flags/*.svg": "./dist/flags/*.svg"
 	},
 	"files": [
 		"dist"

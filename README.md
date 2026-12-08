@@ -20,8 +20,8 @@ and Anchors.
 - **Typed codes**: `ISOCurrencyCode`, `ISOCountryCode` and
   `LongCountryCode` are string unions, with `is…` and `assert…` guards.
 - **Allow lists** to restrict the currencies and countries your app accepts.
-- **SVG flags**, loaded on demand (`getFlagSvg`) or as CSS classes
-  (`flags.css`).
+- **SVG flags** in a separate entry point, loaded on demand (`getFlagSvg` from
+  `@keetanetwork/currency-info/flags`) or as CSS classes (`flags.css`).
 - ESM and CommonJS builds, no runtime dependencies, tree-shakable.
 
 ## Installation
@@ -75,14 +75,15 @@ new Currency('JPY', true);  // skips the allow list
 
 ### Flags
 
+The flags have their own entry point. The main entry point does not include them.
+
 ```ts
-import { getFlagSvg, Country } from '@keetanetwork/currency-info';
+import { getFlagSvg } from '@keetanetwork/currency-info/flags';
 
 const svg = await getFlagSvg('FR');           // SVG markup
-const svg2 = await new Country('FR').getFlag();
 ```
 
-Or with CSS:
+Or with CSS. Each class refers to an SVG file in `dist/flags/`, so the browser downloads only the flags that the page shows:
 
 ```ts
 import '@keetanetwork/currency-info/flags.css';
