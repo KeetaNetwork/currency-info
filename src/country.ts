@@ -3,7 +3,6 @@ import type { ISOCurrencyCode } from "./data/currencies";
 import type { UnionKeyObject } from "./utils/types";
 import { Currency } from "./currency";
 import countries from "./data/countries";
-import { getFlagSvg } from "./flags";
 
 interface SingleCountryRegionInformation {
 	name: string;
@@ -135,10 +134,6 @@ export class Country implements CountryInformation {
 		this.#cacheSetup = true;
 	}
 
-	async getFlag(): Promise<string> {
-		return(await getFlagSvg(this.code));
-	}
-
 	get currency(): Currency {
 		return(new Currency(this.#currencyCode));
 	}
@@ -168,7 +163,7 @@ export class Country implements CountryInformation {
 		return(code);
 	}
 
-	static isLongCountryCode(code: unknown): code is ISOCountryCode {
+	static isLongCountryCode(code: unknown): code is LongCountryCode {
 		this.#updateCache();
 		// eslint-disable-next-line @typescript-eslint/consistent-type-assertions
 		return(Object.keys(this.#longToShortCountryCode).includes(code as string));
@@ -200,7 +195,7 @@ export class Country implements CountryInformation {
 		return(number);
 	}
 
-	static assertLongCountryCode(code: unknown): ISOCountryCode {
+	static assertLongCountryCode(code: unknown): LongCountryCode {
 		if (!this.isLongCountryCode(code)) {
 			throw(new Error(`Invalid long country code code: ${code}`));
 		}
@@ -209,6 +204,7 @@ export class Country implements CountryInformation {
 	}
 
 	static findByCurrencyCode(currencyCode: ISOCurrencyCode): Country[] {
+		this.#updateCache();
 		const countryCodes = this.#currencyToCountriesCache[currencyCode];
 		if (!countryCodes) {
 			throw(new Error(`No countries found for currency code: ${currencyCode}`));

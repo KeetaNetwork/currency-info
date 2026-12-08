@@ -1,16 +1,20 @@
 import { defineConfig } from 'tsdown';
-import { generateFlagsFile } from './scripts/generate-flags-file';
+import { generateFlagsFile } from './scripts/generate-flags-file.ts';
 import Raw from "unplugin-raw/rollup";
 import path from "node:path";
 import fs from "node:fs";
+
+const __dirname = path.dirname(new URL(import.meta.url).pathname);
+const FLAGS_DIR = path.join(__dirname, "src", "data", "flags");
 
 function genFlagsPlugin() {
 	return {
 		name: "gen-flags",
 		async buildStart() {
-			const dir = path.join(__dirname, "src", "data", "flags");
-			for (const f of fs.readdirSync(dir)) {
-				if (f.endsWith(".svg")) this.addWatchFile(path.join(dir, f));
+			for (const f of fs.readdirSync(FLAGS_DIR)) {
+				if (f.endsWith(".svg")) {
+					this.addWatchFile(path.join(FLAGS_DIR, f));
+				}
 			}
 			await generateFlagsFile();
 		},
@@ -18,7 +22,7 @@ function genFlagsPlugin() {
 }
 
 export default defineConfig({
-	entry: ['./src/index.ts'],
+	entry: ['./src/index.ts', './src/flags.ts'],
 	platform: "neutral",
 	clean: true,
 	format: ['esm', 'cjs'],
@@ -27,6 +31,7 @@ export default defineConfig({
 	outDir: './dist',
 	copy: [
 		{ from: 'src/data/flags/flags.css', to: 'dist/flags.css' },
+		...fs.readdirSync(FLAGS_DIR).filter(f => f.endsWith(".svg")).map(f => ({ from: path.join(FLAGS_DIR, f), to: path.join("dist", "flags", f) })),
 	],
 	plugins: [
 		genFlagsPlugin(),

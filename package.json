@@ -1,9 +1,31 @@
 {
 	"name": "@keetanetwork/currency-info",
-	"version": "1.2.6",
-	"description": "Provides Information about currencies, ISO Codes (numeric/text), Names, and SVG Flags",
+	"version": "1.2.10",
+	"description": "ISO 4217 currency and ISO 3166-1 country data for JavaScript and TypeScript: codes, names, precision, regions, dialing codes and SVG flags.",
+	"keywords": [
+		"currency",
+		"currencies",
+		"iso-4217",
+		"country",
+		"countries",
+		"iso-3166",
+		"country-codes",
+		"currency-codes",
+		"flags",
+		"svg-flags",
+		"typescript",
+		"keeta",
+		"keeta-network"
+	],
 	"author": "Keeta, Inc",
-	"repository": "https://github.com/keetanetwork/currency-info.git",
+	"homepage": "https://github.com/KeetaNetwork/currency-info#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/KeetaNetwork/currency-info.git"
+	},
+	"bugs": {
+		"url": "https://github.com/KeetaNetwork/currency-info/issues"
+	},
 	"license": "ISC",
 	"sideEffects": false,
 	"type": "module",
@@ -14,22 +36,40 @@
 			"import": "./dist/index.js",
 			"require": "./dist/index.cjs"
 		},
-		"./flags.css": "./dist/flags.css"
+		"./flags": {
+			"import": "./dist/flags.js",
+			"require": "./dist/flags.cjs"
+		},
+		"./flags.css": "./dist/flags.css",
+		"./flags/*.svg": "./dist/flags/*.svg"
 	},
 	"files": [
 		"dist"
 	],
 	"scripts": {
-		"tsdown": "tsdown",
 		"eslint": "eslint",
-		"compile": "webpack --progress",
-		"compile:watch": "npm run compile -- -w --no-stats"
+		"tsc": "tsc",
+		"tsdown": "tsdown",
+		"tsx": "tsx",
+		"make:all": "make all",
+		"make:dist": "make dist",
+		"make:test": "make test",
+		"make:do-type-check": "make do-type-check",
+		"make:do-lint": "make do-lint",
+		"make:clean": "make clean",
+		"make:distclean": "make distclean",
+		"make:do-npm-pack": "make do-npm-pack",
+		"make:help": "make help"
 	},
 	"devDependencies": {
-		"@keetanetwork/eslint-config-typescript": "1.4.7",
-		"@types/node": "24.3.0",
+		"@keetanetwork/eslint-config-typescript": "1.4.9",
+		"@types/node": "24.19.0",
 		"tsdown": "0.12.9",
+		"tsx": "4.23.15",
 		"typescript": "5.6.3",
 		"unplugin-raw": "0.6.1"
+	},
+	"engines": {
+		"node": "24.22.2"
 	}
 }
