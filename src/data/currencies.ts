@@ -288,6 +288,12 @@ const currencies = [
 		isoNumber: '532'
 	},
 	{
+		code: 'XCG',
+		name: 'Caribbean Guilder',
+		precision: '2',
+		isoNumber: '532'
+	},
+	{
 		code: 'CZK',
 		name: 'Czech Koruna',
 		precision: '2',
@@ -1000,6 +1006,12 @@ const currencies = [
 		name: 'Zimbabwe Dollar',
 		precision: '2',
 		isoNumber: '932'
+	},
+	{
+		code: 'ZWG',
+		name: 'Zimbabwe Gold',
+		precision: '2',
+		isoNumber: '924'
 	}
 ] as const;
 
