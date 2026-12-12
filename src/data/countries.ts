@@ -677,7 +677,7 @@ const countries = [
 				code: '151'
 			}
 		},
-		currency: 'BGN',
+		currency: 'EUR',
 		dialCode: '+359'
 	},
 	{
@@ -1155,7 +1155,7 @@ const countries = [
 				code: '029'
 			}
 		},
-		currency: 'ANG',
+		currency: 'XCG',
 		dialCode: '+599'
 	},
 	{
@@ -2941,7 +2941,7 @@ const countries = [
 				code: '039'
 			}
 		},
-		currency: 'GBP',
+		currency: 'EUR',
 		dialCode: '+382'
 	},
 	{
@@ -3748,7 +3748,7 @@ const countries = [
 				code: '029'
 			}
 		},
-		currency: 'ANG',
+		currency: 'EUR',
 		dialCode: '+590'
 	},
 	{
@@ -3948,7 +3948,7 @@ const countries = [
 				code: '011'
 			}
 		},
-		currency: 'SLL',
+		currency: 'SLE',
 		dialCode: '+232'
 	},
 	{
@@ -3988,7 +3988,7 @@ const countries = [
 				code: '029'
 			}
 		},
-		currency: 'ANG',
+		currency: 'XCG',
 		dialCode: '+590'
 	},
 	{
@@ -4898,7 +4898,7 @@ const countries = [
 				code: '014'
 			}
 		},
-		currency: 'ZWL',
+		currency: 'ZWG',
 		dialCode: '+263'
 	}
 ] as const;
