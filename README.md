@@ -11,7 +11,7 @@ and Anchors.
 
 ## Features
 
-- **167 currencies** with ISO 4217 alpha code, numeric code, name and
+- **169 currencies** with ISO 4217 alpha code, numeric code, name and
   precision.
 - **248 countries** with ISO 3166-1 alpha-2, alpha-3 and numeric codes, name,
   UN region and sub-region, dialing code and currency.
