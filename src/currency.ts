@@ -64,7 +64,7 @@ export class Currency implements CurrencyInformation {
 
 	static assertCurrencyCode(currencyCode: unknown): ISOCurrencyCode {
 		if (!this.isCurrencyCode(currencyCode)) {
-			throw(new Error(`Invalid ISO number: ${currencyCode}`));
+			throw(new Error(`Invalid currency code: ${currencyCode}`));
 		}
 
 		return(currencyCode);
