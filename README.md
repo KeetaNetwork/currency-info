@@ -44,6 +44,7 @@ usd.precision;   // '2'
 usd.country;     // Country[] of the countries that use USD
 
 new Currency('978').code;         // 'EUR' (from the numeric code)
+Currency.isISOCurrencyNumber('008'); // true ('8' works too)
 Currency.isCurrencyCode('GBP');   // true
 Currency.allCurrencyCodes;        // ['AFN', 'EUR', 'ALL', ...]
 ```

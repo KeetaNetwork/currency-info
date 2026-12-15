@@ -27,7 +27,7 @@ export class Currency implements CurrencyInformation {
 		for (let i = 0; i < currencies.length; i++) {
 			const { code, isoNumber } = currencies[i];
 			this.#byCodeCache[code] = i;
-			this.#byIsoNumberCodeCache[isoNumber] = code;
+			this.#byIsoNumberCodeCache[this.#normalizeISONumber(isoNumber)] = code;
 			this.#allCurrencyCodes.push(code);
 		}
 	}
@@ -70,10 +70,24 @@ export class Currency implements CurrencyInformation {
 		return(currencyCode);
 	}
 
+	/**
+	 * ISO 4217 numeric codes are 3 digits (e.g. '008'), but they are
+	 * stored without leading zeros (e.g. '8'), so accept both forms
+	 */
+	static #normalizeISONumber(number: unknown): string {
+		const numberString = String(number);
+
+		if (/^[0-9]{3}$/.test(numberString)) {
+			return(String(Number(numberString)));
+		}
+
+		return(numberString);
+	}
+
 	static isISOCurrencyNumber(number: unknown): number is ISOCurrencyNumber {
 		this.#updateCache();
 
-		const currencyCode = this.#byIsoNumberCodeCache[String(number)];
+		const currencyCode = this.#byIsoNumberCodeCache[this.#normalizeISONumber(number)];
 
 		if (!currencyCode) {
 			return(false);
@@ -108,7 +122,7 @@ export class Currency implements CurrencyInformation {
 			isoNumber = Currency.#getDataFromCode(code).isoNumber;
 		} else if (Currency.isISOCurrencyNumber(codeOrNumber)) {
 			isoNumber = codeOrNumber;
-			code = Currency.#byIsoNumberCodeCache[isoNumber];
+			code = Currency.#byIsoNumberCodeCache[Currency.#normalizeISONumber(isoNumber)];
 		} else {
 			throw(new Error(`Invalid currency code or iso number: ${codeOrNumber}`));
 		}
