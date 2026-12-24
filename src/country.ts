@@ -203,6 +203,12 @@ export class Country implements CountryInformation {
 		return(code);
 	}
 
+	/**
+	 * @summary Find the countries that use a currency
+	 *
+	 * @param currencyCode A valid ISO 4217 currency code
+	 * @returns The countries that use the currency, without those that are not whitelisted
+	 */
 	static findByCurrencyCode(currencyCode: ISOCurrencyCode): Country[] {
 		this.#updateCache();
 		const countryCodes = this.#currencyToCountriesCache[currencyCode];
@@ -210,6 +216,7 @@ export class Country implements CountryInformation {
 			throw(new Error(`No countries found for currency code: ${currencyCode}`));
 		}
 
-		return(countryCodes.map((code) => new this(code)));
+		const allowedCountries = this.allowedCountries;
+		return(countryCodes.filter((code) => allowedCountries.includes(code)).map((code) => new this(code)));
 	}
 }

@@ -71,6 +71,8 @@ Country.allowCountries(['US', 'GB', 'DE']);
 
 new Currency('JPY');        // throws: not allowed
 new Currency('JPY', true);  // skips the allow list
+
+Country.findByCurrencyCode('EUR');  // only Germany: the other euro countries are not allowed
 ```
 
 ### Flags
