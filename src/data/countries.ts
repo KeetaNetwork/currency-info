@@ -824,7 +824,7 @@ const countries = [
 			}
 		},
 		currency: 'KYD',
-		dialCode: '+ 345'
+		dialCode: '+1345'
 	},
 	{
 		name: 'Central African Republic',
@@ -1928,7 +1928,7 @@ const countries = [
 			}
 		},
 		currency: 'GYD',
-		dialCode: '+595'
+		dialCode: '+592'
 	},
 	{
 		name: 'Haiti',
@@ -2304,7 +2304,7 @@ const countries = [
 			}
 		},
 		currency: 'KZT',
-		dialCode: '+77'
+		dialCode: '+7'
 	},
 	{
 		name: 'Kenya',
